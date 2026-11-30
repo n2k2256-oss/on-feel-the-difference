@@ -1,0 +1,123 @@
+/* ON — FEEL THE DIFFERENCE
+   1920px 디자인을 화면 폭에 맞춰 비율 그대로 축소/확대합니다.
+   --u = 디자인 1px */
+:root {
+  --u: calc(100vw / 1920);
+  --black: #161514;
+  --ink: #141414;
+  --muted: #8c8c8c;
+  --blue: #3775cc;
+  --dark: #0d0d0d;
+  --off: #fafafa;
+  --en: "Instrument Sans", system-ui, sans-serif;
+  --kr: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; color: #000; }
+body { font-family: var(--en); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; }
+
+.page { position: relative; width: 100%; height: calc(9592 * var(--u)); overflow: hidden; }
+
+/* 절대 배치 헬퍼 — 값은 1920 디자인 기준 px */
+.a  { position: absolute; left: calc(var(--x, 0) * var(--u)); top: calc(var(--y, 0) * var(--u)); }
+.w  { width:  calc(var(--w) * var(--u)); }
+.h  { height: calc(var(--h) * var(--u)); }
+.r  { left: auto; right: calc(var(--x, 0) * var(--u)); text-align: right; }
+.cover { object-fit: cover; width: 100%; height: 100%; }
+.nw { white-space: nowrap; }
+
+/* 타이포 */
+.en { font-family: var(--en); font-weight: 500; }
+.kr { font-family: var(--kr); font-weight: 500; word-break: keep-all; }
+.fs14 { font-size: calc(14 * var(--u)); letter-spacing: calc(.14 * var(--u)); line-height: 1; }
+.fs15 { font-size: calc(15 * var(--u)); line-height: 1.6; }
+.fs16 { font-size: calc(16 * var(--u)); line-height: 1.2; }
+.fs20 { font-size: calc(20 * var(--u)); line-height: 1.5; letter-spacing: calc(-.4 * var(--u)); }
+.fs21 { font-size: calc(21 * var(--u)); line-height: 1.65; letter-spacing: calc(-.42 * var(--u)); }
+.fs22 { font-size: calc(22 * var(--u)); line-height: 1.3; }
+.fs32 { font-size: calc(32 * var(--u)); letter-spacing: calc(.32 * var(--u)); line-height: 1; }
+.fs38 { font-size: calc(38 * var(--u)); line-height: 1.1; }
+.reg { font-weight: 400; }
+
+/* 섹션 라벨: 01 OVERVIEW */
+.label { display: flex; gap: calc(10 * var(--u)); align-items: baseline; }
+.label .num { font-weight: 400; opacity: .5; }
+.label.sm .word { opacity: .5; }
+.on-dark { color: #fff; }
+
+/* 01 HERO */
+.hero { background: #000; }
+.hero img { opacity: .9; }
+
+/* 콜라주 */
+.collage { background: var(--off); border-radius: calc(40 * var(--u)); }
+.card { border-radius: calc(32 * var(--u)); overflow: hidden; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(0,0,0,.08); }
+
+/* 02 BACKGROUND */
+.issue .kr-sub { color: var(--muted); font-family: var(--kr); font-weight: 500; font-size: calc(16 * var(--u)); letter-spacing: calc(-.32 * var(--u)); margin-left: calc(16 * var(--u)); }
+.issue h3 { font-weight: 500; font-size: calc(38 * var(--u)); line-height: 1.1; color: var(--ink); display: flex; align-items: baseline; }
+.issue .no { font-size: calc(16 * var(--u)); line-height: 1.2; color: var(--ink); margin-bottom: calc(6 * var(--u)); }
+.issue .ko { font-family: var(--kr); font-weight: 400; color: var(--ink); margin-top: calc(28 * var(--u)); }
+.issue .en-body { color: var(--muted); font-weight: 400; margin-top: calc(14 * var(--u)); width: calc(488 * var(--u)); }
+
+/* 다크 영역 */
+.dark { background: var(--dark); }
+.dim { color: rgba(255,255,255,.3); }
+.italic-title { font-style: italic; font-weight: 400; font-size: calc(48 * var(--u)); letter-spacing: calc(-1.44 * var(--u)); line-height: 1; color: #fff; }
+
+/* 04 LOGO — 모션 패널 */
+.motion-panel { background: #161616; overflow: hidden; }
+.anchor { position: absolute; width: calc(6 * var(--u)); height: calc(6 * var(--u)); background: #171717; border: 1px solid rgba(255,255,255,.85); }
+.handle {
+  transform-origin: 50% 50%;
+  animation: handle 4.51554s linear infinite;
+}
+@keyframes handle {
+  0%   { opacity: 0; transform: rotate(0deg); }
+  40%  { opacity: 0; transform: rotate(0deg); animation-timing-function: ease-out; }
+  60%  { opacity: 1; transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  73%  { transform: rotate(-38deg); animation-timing-function: ease-in-out; }
+  86%  { transform: rotate(24deg); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: rotate(0deg); }
+}
+
+/* 05 DESIGN SYSTEM — 타이포 */
+.specimen { font-size: calc(260 * var(--u)); line-height: 1; color: #fff; white-space: nowrap; }
+.sp-regular  { font-weight: 400; animation: sp-regular  4.51554s infinite; }
+.sp-medium   { font-weight: 500; animation: sp-medium   4.51554s infinite; opacity: 0; }
+.sp-semibold { font-weight: 600; animation: sp-semibold 4.51554s infinite; opacity: 0; }
+@keyframes sp-regular  { 0%, 11.07% { opacity: 1 } 11.08%, 33.21% { opacity: 0 } 33.22%, 100% { opacity: 1 } }
+@keyframes sp-medium   { 0%, 11.07% { opacity: 0 } 11.08%, 22.14% { opacity: 1 } 22.15%, 100% { opacity: 0 } }
+@keyframes sp-semibold { 0%, 22.14% { opacity: 0 } 22.15%, 33.21% { opacity: 1 } 33.22%, 100% { opacity: 0 } }
+
+.rail { background: rgba(184,184,184,.5); height: calc(1.5 * var(--u)); }
+.dot  { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #b8b8b8; animation: dot 4.51554s infinite; }
+@keyframes dot {
+  0%      { transform: translateX(0); animation-timing-function: ease-in-out; }
+  7.75%   { transform: translateX(calc(355 * var(--u))); }
+  11.07%  { transform: translateX(calc(355 * var(--u))); animation-timing-function: ease-in-out; }
+  18.82%  { transform: translateX(calc(710 * var(--u))); }
+  22.15%  { transform: translateX(calc(710 * var(--u))); animation-timing-function: ease-in-out; }
+  29.9%   { transform: translateX(0); }
+  100%    { transform: translateX(0); }
+}
+
+/* 05 DESIGN SYSTEM — 컬러 */
+.colors { display: flex; flex-direction: column; }
+.swatch { position: relative; height: calc(100 * var(--u)); font-size: calc(22 * var(--u)); line-height: 1.3; font-weight: 500; color: #fff; }
+.swatch.main { height: calc(480 * var(--u)); }
+.swatch.light { color: #9e9e9e; }
+.swatch span { position: absolute; top: calc(36 * var(--u)); white-space: pre; }
+.swatch.main span { top: calc(40 * var(--u)); }
+.swatch .name { left: calc(970 * var(--u)); }
+.swatch .val  { left: calc(1180 * var(--u)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .handle, .dot, .sp-regular, .sp-medium, .sp-semibold { animation: none; }
+  .handle { opacity: 1; }
+}
+
+/* 한글 + 영문 문단 묶음 (서체가 달라 줄바꿈이 늘어나도 겹치지 않도록) */
+.stack { display: flex; flex-direction: column; gap: calc(19 * var(--u)); }
