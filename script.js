@@ -18,3 +18,43 @@ for (const [x, y] of ANCHORS) {
   a.style.top = `calc(${y} * var(--u))`;
   panel.insertBefore(a, handle);
 }
+
+// 01 OVERVIEW 콜라주 인터랙션
+const wrap = document.getElementById('collage');
+const cards = [...wrap.querySelectorAll('.card')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 1) 스크롤로 들어오면 카드가 차례로 떠오름
+cards.forEach((c, i) => (c.style.transitionDelay = `${0.05 + i * 0.08}s`));
+new IntersectionObserver((entries, io) => {
+  if (!entries[0].isIntersecting) return;
+  wrap.classList.add('in');
+  io.disconnect();
+  setTimeout(() => {
+    cards.forEach((c) => (c.style.transitionDelay = '0s'));
+    wrap.classList.add('ready');
+  }, 1200);
+}, { threshold: 0.25 }).observe(wrap.querySelector('.collage'));
+
+// 2) 마우스를 따라 카드마다 다른 깊이로 살짝 움직임 (패럴랙스)
+const depth = [18, 32, 24, 40, 28, 22];
+const area = wrap.querySelector('.collage');
+if (!reduce) {
+  window.addEventListener('mousemove', (e) => {
+    const r = area.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) { cards.forEach((c) => { c.style.setProperty('--px','0px'); c.style.setProperty('--py','0px'); }); return; }
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    const u = innerWidth / 1920;
+    cards.forEach((c, i) => {
+      c.style.setProperty('--px', `${-nx * depth[i] * u}px`);
+      c.style.setProperty('--py', `${-ny * depth[i] * u}px`);
+    });
+  });
+}
+
+// 3) 카드에 마우스를 올리면 그 카드만 앞으로, 나머지는 흐리게
+cards.forEach((c) => {
+  c.addEventListener('mouseenter', () => { wrap.classList.add('hovering'); c.classList.add('active'); });
+  c.addEventListener('mouseleave', () => { wrap.classList.remove('hovering'); c.classList.remove('active'); });
+});
