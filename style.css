@@ -69,8 +69,8 @@ img { display: block; }
   object-fit: cover;
 }
 /* 스크롤 진입: 아래에서 차례로 떠오름 */
-.collage-wrap .card { opacity: 0; --lift: calc(80 * var(--u)); }
-.collage-wrap.in .card { opacity: 1; --lift: 0px; }
+.collage-wrap.armed:not(.in) .card { opacity: 0; --lift: calc(80 * var(--u)); }
+
 .collage-wrap.ready .card { transition-delay: 0s; }
 /* 호버: 마우스 올린 카드만 앞으로, 나머지는 흐리게 */
 .collage-wrap.hovering .card { opacity: .45; filter: grayscale(.6); }

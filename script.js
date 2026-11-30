@@ -26,7 +26,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 1) 스크롤로 들어오면 카드가 차례로 떠오름
 cards.forEach((c, i) => (c.style.transitionDelay = `${0.05 + i * 0.08}s`));
-new IntersectionObserver((entries, io) => {
+if (!reduce && 'IntersectionObserver' in window) wrap.classList.add('armed'); else wrap.classList.add('in','ready');
+if (wrap.classList.contains('armed')) new IntersectionObserver((entries, io) => {
   if (!entries[0].isIntersecting) return;
   wrap.classList.add('in');
   io.disconnect();
